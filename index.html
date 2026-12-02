@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jogos Matemáticos</title>
+  <meta name="description" content="Jogos matemáticos educativos: Quadrado mágico (3x3, 4x4 e 5x5) e Quebra-cabeça triangular com soma, subtração, multiplicação e divisão.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Ícone da aba desenhado em SVG (não precisa de arquivo extra) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='40' height='40' rx='10' fill='%23ff3a3a'/%3E%3Cpath d='M43 20 61 55H25Z' fill='%232f6fe4' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Fonte Lexend (criada para facilitar a leitura). Sem internet, o site usa a fonte do sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&amp;display=swap">
+
+  <!-- Arquivos do site: sempre com caminho relativo (funciona em usuario.github.io/repositorio) -->
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <p class="noscript">Este site precisa do JavaScript ativado para funcionar.</p>
+  </noscript>
+
+  <main class="app">
+
+    <!-- =============================================================
+         TELA INICIAL: carrossel com os dois jogos
+         ============================================================= -->
+    <section class="screen screen-home" data-screen="home" aria-labelledby="titulo-portal">
+      <header class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="40" height="40" rx="10" fill="#ff3a3a"/>
+          <path d="M43 20 61 55H25Z" fill="#2f6fe4" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <h1 id="titulo-portal" class="brand-title" tabindex="-1" data-autofocus>Jogos Matemáticos</h1>
+      </header>
+
+      <div class="carousel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Escolha um jogo">
+        <button class="carousel-arrow" type="button" data-step="-1" aria-label="Jogo anterior">&lt;</button>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+
+            <!-- Cartão 1: Quadrado mágico -->
+            <article class="slide" data-href="#/quadrado-magico" data-name="Quadrado mágico"
+                     aria-roledescription="slide" aria-label="1 de 2: Quadrado mágico">
+              <h2 class="slide-title">Quadrado mágico</h2>
+              <a class="game-card game-card--magic" href="#/quadrado-magico" draggable="false" aria-label="Jogar Quadrado mágico">
+                <svg class="card-art" viewBox="0 0 400 400" aria-hidden="true">
+                  <g class="card-cells">
+                    <rect x="79" y="51" width="74" height="74" rx="16"/>
+                    <rect x="163" y="51" width="74" height="74" rx="16"/>
+                    <rect x="247" y="51" width="74" height="74" rx="16"/>
+                    <rect x="79" y="135" width="74" height="74" rx="16"/>
+                    <rect x="163" y="135" width="74" height="74" rx="16"/>
+                    <rect x="247" y="135" width="74" height="74" rx="16"/>
+                    <rect x="79" y="219" width="74" height="74" rx="16"/>
+                    <rect x="163" y="219" width="74" height="74" rx="16"/>
+                    <rect x="247" y="219" width="74" height="74" rx="16"/>
+                  </g>
+                  <g class="card-numbers">
+                    <text x="116" y="88">2</text><text x="200" y="88">9</text><text x="284" y="88">4</text>
+                    <text x="116" y="172">7</text><text x="200" y="172">5</text><text x="284" y="172">3</text>
+                    <text x="116" y="256">6</text><text x="200" y="256">1</text><text x="284" y="256">8</text>
+                  </g>
+                  <g class="card-sums">
+                    <text x="354" y="88">15</text><text x="354" y="172">15</text><text x="354" y="256">15</text>
+                    <text x="116" y="326">15</text><text x="200" y="326">15</text><text x="284" y="326">15</text>
+                    <text x="354" y="326">15</text><text x="46" y="326">15</text>
+                  </g>
+                  <g class="card-diagonals">
+                    <path d="M327 299 337 309"/><path d="M73 299 63 309"/>
+                  </g>
+                </svg>
+              </a>
+              <p class="slide-text">Complete as casas para que linhas, colunas e diagonais tenham a mesma soma.</p>
+            </article>
+
+            <!-- Cartão 2: Quebra-cabeça triangular (a arte é desenhada pelo script.js) -->
+            <article class="slide" data-href="#/quebra-cabeca-triangular" data-name="Quebra-cabeça triangular"
+                     aria-roledescription="slide" aria-label="2 de 2: Quebra-cabeça triangular">
+              <h2 class="slide-title">Quebra-cabeça triangular</h2>
+              <a class="game-card game-card--tri" href="#/quebra-cabeca-triangular" draggable="false" aria-label="Jogar Quebra-cabeça triangular">
+                <svg class="card-art card-art--tri tri-svg" id="arte-triangulo" aria-hidden="true"></svg>
+              </a>
+              <p class="slide-text">Gire e encaixe as peças para que cada conta encoste no seu resultado.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <button class="carousel-arrow" type="button" data-step="1" aria-label="Próximo jogo">&gt;</button>
+      </div>
+
+      <div class="home-actions">
+        <div class="carousel-dots">
+          <button class="carousel-dot" type="button" data-index="0" aria-label="Ver Quadrado mágico"></button>
+          <button class="carousel-dot" type="button" data-index="1" aria-label="Ver Quebra-cabeça triangular"></button>
+        </div>
+        <a class="btn btn-primary btn-lg" id="btn-jogar" href="#/quadrado-magico">Jogar</a>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         MENU: QUADRADO MÁGICO (escolha do tamanho)
+         ============================================================= -->
+    <section class="screen screen-menu" data-screen="ms-menu" aria-labelledby="titulo-qm" hidden>
+      <div class="screen-top">
+        <a class="btn-back" href="#/"><span class="chevron" aria-hidden="true">&lt;</span> Voltar</a>
+      </div>
+      <h1 id="titulo-qm" class="menu-title" tabindex="-1" data-autofocus>Quadrado mágico</h1>
+      <h2 class="menu-subtitle">Modos</h2>
+      <div class="mode-list">
+        <a class="mode-tile" href="#/quadrado-magico/3x3" aria-label="Modo 3x3">
+          <span class="mode-dots" style="--n: 3" aria-hidden="true"></span>
+          <span class="mode-name">3x3</span>
+        </a>
+        <a class="mode-tile" href="#/quadrado-magico/4x4" aria-label="Modo 4x4">
+          <span class="mode-dots" style="--n: 4" aria-hidden="true"></span>
+          <span class="mode-name">4x4</span>
+        </a>
+        <a class="mode-tile" href="#/quadrado-magico/5x5" aria-label="Modo 5x5">
+          <span class="mode-dots" style="--n: 5" aria-hidden="true"></span>
+          <span class="mode-name">5x5</span>
+        </a>
+      </div>
+      <button class="learn-link" type="button" data-dialog="ajuda-qm">Aprenda a jogar!</button>
+    </section>
+
+    <!-- =============================================================
+         MENU: QUEBRA-CABEÇA TRIANGULAR (escolha da operação)
+         ============================================================= -->
+    <section class="screen screen-menu" data-screen="tri-menu" aria-labelledby="titulo-qt" hidden>
+      <div class="screen-top">
+        <a class="btn-back" href="#/"><span class="chevron" aria-hidden="true">&lt;</span> Voltar</a>
+      </div>
+      <h1 id="titulo-qt" class="menu-title" tabindex="-1" data-autofocus>Quebra-cabeça triangular</h1>
+      <h2 class="menu-subtitle">Modos</h2>
+      <div class="mode-list mode-list--ops">
+        <a class="mode-tile mode-tile--op" href="#/quebra-cabeca-triangular/soma" data-op="soma">
+          <span class="op-symbol" aria-hidden="true">+</span>
+          <span class="mode-name">Soma</span>
+        </a>
+        <a class="mode-tile mode-tile--op" href="#/quebra-cabeca-triangular/subtracao" data-op="subtracao">
+          <span class="op-symbol" aria-hidden="true">−</span>
+          <span class="mode-name">Subtração</span>
+        </a>
+        <a class="mode-tile mode-tile--op" href="#/quebra-cabeca-triangular/multiplicacao" data-op="multiplicacao">
+          <span class="op-symbol" aria-hidden="true">×</span>
+          <span class="mode-name">Multiplicação</span>
+        </a>
+        <a class="mode-tile mode-tile--op" href="#/quebra-cabeca-triangular/divisao" data-op="divisao">
+          <span class="op-symbol" aria-hidden="true">:</span>
+          <span class="mode-name">Divisão</span>
+        </a>
+      </div>
+      <button class="learn-link" type="button" data-dialog="ajuda-qt">Aprenda a jogar!</button>
+    </section>
+
+    <!-- =============================================================
+         JOGO: QUADRADO MÁGICO
+         ============================================================= -->
+    <section class="screen screen-game" data-screen="ms-game" aria-labelledby="titulo-jogo-qm" hidden>
+      <div class="game-bar">
+        <a class="btn-back" href="#/quadrado-magico"><span class="chevron" aria-hidden="true">&lt;</span> Modos</a>
+        <h1 id="titulo-jogo-qm" class="game-title" tabindex="-1" data-autofocus>
+          Quadrado mágico <span class="game-tag" id="qm-tamanho">3x3</span>
+        </h1>
+        <button class="btn-icon" type="button" data-dialog="ajuda-qm" aria-label="Aprenda a jogar">?</button>
+      </div>
+
+      <div class="ms-layout">
+        <div class="ms-board-area">
+          <!-- O tabuleiro é montado pelo script.js -->
+          <div class="ms-board" id="qm-tabuleiro" aria-label="Quadrado mágico"></div>
+          <p class="game-status" id="qm-status" aria-live="polite"></p>
+
+          <div class="game-done" id="qm-concluido" hidden>
+            <p class="done-title">CONCLUÍDO!</p>
+            <p>Dicas usadas: <strong id="qm-concluido-dicas">0</strong></p>
+            <div class="done-actions">
+              <button class="btn btn-primary" type="button" data-action="qm-novamente">Jogar novamente</button>
+              <button class="btn" type="button" data-action="qm-novo-modo">Novo modo</button>
+            </div>
+          </div>
+
+          <button class="btn btn-quiet" type="button" id="qm-recomecar">Recomeçar</button>
+        </div>
+
+        <aside class="ms-panel" aria-label="Número Mágico e dicas">
+          <div class="panel-block">
+            <span class="panel-label" id="qm-numero-rotulo">Número Mágico</span>
+            <output class="magic-value is-hidden" id="qm-numero" aria-labelledby="qm-numero-rotulo">???</output>
+            <button class="btn btn-small" type="button" id="qm-mostrar" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+              <span id="qm-mostrar-texto">Mostrar Número Mágico</span>
+            </button>
+          </div>
+
+          <div class="panel-block">
+            <span class="panel-label">Dicas</span>
+            <button class="btn btn-hint btn-small" type="button" id="qm-revelar">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1.2 1.6 1.2 2.6V17h5.6v-.3c0-1 .4-1.9 1.2-2.6A6.5 6.5 0 0 0 12 2.5Z"/></svg>
+              Revele um número
+            </button>
+            <p class="hint-count">Dicas usadas: <strong id="qm-dicas">0</strong></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         JOGO: QUEBRA-CABEÇA TRIANGULAR
+         ============================================================= -->
+    <section class="screen screen-game" data-screen="tri-game" data-op="soma" aria-labelledby="titulo-jogo-qt" hidden>
+      <div class="game-bar">
+        <a class="btn-back" href="#/quebra-cabeca-triangular"><span class="chevron" aria-hidden="true">&lt;</span> Modos</a>
+        <h1 id="titulo-jogo-qt" class="game-title" tabindex="-1" data-autofocus>
+          Quebra-cabeça triangular <span class="game-tag" id="qt-modo">Soma</span>
+        </h1>
+        <button class="btn-icon" type="button" data-dialog="ajuda-qt" aria-label="Aprenda a jogar">?</button>
+      </div>
+
+      <div class="tri-toolbar">
+        <div class="tool-group">
+          <button class="btn btn-hint btn-small" type="button" id="qt-dica">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1.2 1.6 1.2 2.6V17h5.6v-.3c0-1 .4-1.9 1.2-2.6A6.5 6.5 0 0 0 12 2.5Z"/></svg>
+            Onde vai a peça?
+          </button>
+          <span class="hint-count">Dicas usadas: <strong id="qt-dicas">0</strong></span>
+        </div>
+        <div class="tool-group">
+          <div class="rotate-control" role="group" aria-label="Girar a peça selecionada">
+            <button class="btn-rotate" type="button" id="qt-girar-esq" aria-label="Girar para a esquerda" title="Girar para a esquerda (Shift + R)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 13"/></svg>
+            </button>
+            <span class="rotate-label" aria-hidden="true">Girar</span>
+            <button class="btn-rotate" type="button" id="qt-girar-dir" aria-label="Girar para a direita" title="Girar para a direita (R)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5"/><path d="M19.4 9A8 8 0 1 0 20 13"/></svg>
+            </button>
+          </div>
+          <button class="btn btn-small" type="button" id="qt-devolver" aria-label="Devolver à bandeja"><span>Devolver<span class="long-label"> à bandeja</span></span></button>
+          <button class="btn btn-small btn-quiet" type="button" id="qt-recomecar">Recomeçar</button>
+        </div>
+      </div>
+
+      <p class="game-status" id="qt-status" aria-live="polite"></p>
+
+      <div class="tri-layout">
+        <div class="tri-board-area" id="qt-area-tabuleiro">
+          <!-- Tabuleiro em SVG, montado pelo script.js -->
+          <svg class="tri-board tri-svg" id="qt-tabuleiro" role="group" aria-label="Tabuleiro triangular com 16 encaixes"></svg>
+          <p class="tri-banner" id="qt-banner" hidden>CONCLUÍDO!</p>
+        </div>
+
+        <div class="tri-side">
+          <div class="tray-area" id="qt-bandeja-area">
+            <p class="tray-title">Bandeja de peças</p>
+            <div class="tray" id="qt-bandeja" aria-label="Peças fora do tabuleiro"></div>
+          </div>
+
+          <div class="game-done game-done--tri" id="qt-vitoria" hidden>
+            <p class="done-title">CONCLUÍDO!</p>
+            <p>Dicas usadas: <strong id="qt-vitoria-dicas">0</strong></p>
+            <div class="done-actions">
+              <button class="btn btn-primary" type="button" data-action="qt-novamente">Jogar novamente</button>
+              <a class="btn" href="#/quebra-cabeca-triangular">Novo modo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =============================================================
+       JANELA: COMO JOGAR O QUADRADO MÁGICO
+       ============================================================= -->
+  <dialog class="dialog" id="ajuda-qm" aria-labelledby="ajuda-qm-titulo">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="ajuda-qm-titulo">Como jogar: Quadrado mágico</h2>
+        <button class="dialog-close" type="button" data-close aria-label="Fechar">×</button>
+      </div>
+      <div class="dialog-body">
+        <figure class="help-figure">
+          <svg class="help-magic" viewBox="0 4 360 262" role="img" aria-label="Exemplo de quadrado mágico 3x3 em que todas as linhas, colunas e diagonais somam 15">
+            <g class="hm-cells">
+              <rect class="is-marked" x="88" y="20" width="64" height="64"/><rect class="is-marked" x="152" y="20" width="64" height="64"/><rect class="is-marked" x="216" y="20" width="64" height="64"/>
+              <rect x="88" y="84" width="64" height="64"/><rect x="152" y="84" width="64" height="64"/><rect x="216" y="84" width="64" height="64"/>
+              <rect x="88" y="148" width="64" height="64"/><rect x="152" y="148" width="64" height="64"/><rect x="216" y="148" width="64" height="64"/>
+            </g>
+            <rect class="hm-frame" x="88" y="20" width="192" height="192" rx="6"/>
+            <g class="hm-diagonals">
+              <path d="M96 28 272 204"/><path d="M272 28 96 204"/>
+            </g>
+            <g class="hm-numbers">
+              <text x="120" y="52">2</text><text x="184" y="52">9</text><text x="248" y="52">4</text>
+              <text x="120" y="116">7</text><text x="184" y="116">5</text><text x="248" y="116">3</text>
+              <text x="120" y="180">6</text><text x="184" y="180">1</text><text x="248" y="180">8</text>
+            </g>
+            <g class="hm-sums">
+              <rect class="hm-pill" x="294" y="38" width="40" height="28" rx="14"/>
+              <text class="is-marked" x="314" y="52">15</text><text x="314" y="116">15</text><text x="314" y="180">15</text>
+              <text x="120" y="244">15</text><text x="184" y="244">15</text><text x="248" y="244">15</text>
+              <text x="314" y="244">15 ↘</text><text x="54" y="244">↙ 15</text>
+            </g>
+          </svg>
+          <figcaption>2 + 9 + 4 = 15, e todas as outras linhas, colunas e diagonais também somam 15. Neste quadrado, o Número Mágico é 15.</figcaption>
+        </figure>
+        <ol class="help-steps">
+          <li>Complete as casas vazias com números inteiros, sem repetir nenhum número no quadrado.</li>
+          <li>Cada linha, cada coluna e as duas diagonais precisam ter a mesma soma: o <strong>Número Mágico</strong>.</li>
+          <li>O Número Mágico começa escondido. Some uma linha que já veio completa para descobri-lo, ou toque em <strong>Mostrar Número Mágico</strong>. Com ele à mostra, aparecem também as somas de cada linha completa.</li>
+          <li>Travou? Toque em <strong>Revele um número</strong>: o número certo aparece piscando na casa onde ele vai.</li>
+          <li>Quando todas as casas estiverem certas, o quadrado é concluído sozinho.</li>
+        </ol>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-primary" type="button" data-close>Entendi!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =============================================================
+       JANELA: COMO JOGAR O QUEBRA-CABEÇA TRIANGULAR
+       ============================================================= -->
+  <dialog class="dialog" id="ajuda-qt" aria-labelledby="ajuda-qt-titulo">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="ajuda-qt-titulo">Como jogar: Quebra-cabeça triangular</h2>
+        <button class="dialog-close" type="button" data-close aria-label="Fechar">×</button>
+      </div>
+      <div class="dialog-body">
+        <figure class="help-figure">
+          <svg class="help-tri tri-svg" id="ajuda-qt-tabuleiro" data-op="multiplicacao" role="img"
+               aria-label="Exemplo pequeno montado: a conta 3×7 encosta no 21 e a conta 2×6 encosta no número 12 da borda"></svg>
+          <figcaption>Cada conta encosta no seu resultado: <strong>3×7</strong> fica junto do <strong>21</strong>, e <strong>2×6</strong> fica junto do <strong>12</strong> impresso na borda.</figcaption>
+        </figure>
+        <ol class="help-steps">
+          <li>Arraste uma peça da bandeja até um encaixe do triângulo. Se preferir, toque na peça e depois no encaixe.</li>
+          <li>Gire a peça com os botões de girar, com dois toques (ou clique duplo), com o clique direito ou com a tecla <kbd>R</kbd>. A mesma peça pode apontar para cima ou para baixo.</li>
+          <li>Cada lado com uma conta deve encostar no lado com o resultado dela, inclusive nos números fixos da borda.</li>
+          <li>Você pode colocar qualquer peça em qualquer encaixe. Quando os 16 encaixes estiverem cheios, a borda acende: <strong class="txt-bad">vermelha</strong> se houver encaixe errado, <strong class="txt-ok">verde</strong> quando tudo estiver certo.</li>
+          <li>Travou? Toque em <strong>Onde vai a peça?</strong>: uma peça e o encaixe dela vão piscar juntos.</li>
+        </ol>
+        <figure class="help-figure help-figure--row">
+          <svg class="help-rotate tri-svg" id="ajuda-qt-giro" data-op="multiplicacao" role="img"
+               aria-label="Uma peça apontando para cima, depois de girar 60 graus, passa a apontar para baixo"></svg>
+          <figcaption>Cada giro vira a peça 60°. No tabuleiro, ela gira 120° para continuar encaixada.</figcaption>
+        </figure>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-primary" type="button" data-close>Entendi!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =============================================================
+       JANELA: VITÓRIA NO QUADRADO MÁGICO
+       ============================================================= -->
+  <dialog class="dialog dialog-win" id="vitoria-qm" aria-labelledby="vitoria-qm-titulo">
+    <div class="dialog-inner">
+      <p class="done-title" id="vitoria-qm-titulo">CONCLUÍDO!</p>
+      <p class="win-text">Você completou o quadrado mágico <span id="vqm-tamanho">3x3</span>.</p>
+      <dl class="win-stats">
+        <div><dt>Número Mágico</dt><dd id="vqm-numero">15</dd></div>
+        <div><dt>Dicas usadas</dt><dd id="vqm-dicas">0</dd></div>
+      </dl>
+      <div class="done-actions">
+        <button class="btn btn-primary" type="button" data-action="qm-novamente">Jogar novamente</button>
+        <button class="btn" type="button" data-action="qm-novo-modo">Novo modo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Avisos rápidos -->
+  <div class="toast" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
